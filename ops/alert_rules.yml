@@ -1,0 +1,27 @@
+groups:
+  - name: api-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{path="/orders",status=~"5.."}[1m]))
+          /
+          sum(rate(http_requests_total{path="/orders"}[1m])) > 0.2
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "High 5xx rate on /orders"
+          runbook: "runbooks/api.md"
+
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(http_request_duration_seconds_bucket{path="/orders"}[1m])) by (le)
+          ) > 0.8
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "High p95 latency on /orders"
+          runbook: "runbooks/api.md"
