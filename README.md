@@ -1,6 +1,6 @@
 # Incident Drill + Postmortem Lab (Python, Prometheus, Grafana, Docker)
 
-This is a small, local, production-like incident response lab. It demonstrates end-to-end incident handling for detection, triage, mitigation, and post-incident documentation.
+Local incident drill project for practicing detection, triage, mitigation, and postmortems.
 
 ## Architecture
 
@@ -134,9 +134,3 @@ curl -X POST "http://localhost:8000/chaos?dep_timeout=false"
 - Alerts evaluate every scrape interval and require `for: 1m` before firing.
 - You should typically see firing state after roughly 1-2 minutes of sustained symptoms.
 - Alerts should auto-resolve shortly after mitigation when rates/latency normalize.
-
-## Resume Bullet
-
-**Incident Drill + Postmortem Lab (Python, Prometheus, Grafana, Docker)**
-
-- Built an incident response practice repo with alert driven detection (p95 latency, 5xx rate), runbooks, and postmortems; executed drills for latency spikes, 5xx bursts, and dependency timeouts, documenting mitigation steps and corrective actions.
